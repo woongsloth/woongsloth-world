@@ -1,0 +1,35 @@
+/* 글꼴 파일은 fonts/ 폴더에 있습니다. 인터넷 없이도 열립니다.
+   다른 글꼴로 바꾸려면 이 파일의 src와 variables.css의 --font-* 를 같이 고치세요.
+   Fraunces, Outfit, Syne — SIL Open Font License. */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("../fonts/fraunces-normal-500700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("../fonts/fraunces-italic-500700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("../fonts/outfit-normal-300500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/syne-normal-600800.woff2") format("woff2");
+}

@@ -1,0 +1,350 @@
+/* ============================================================
+   landing.css
+   첫 화면. 왼쪽 simple / 오른쪽 original.
+   제목 문구는 index.html, 색과 글꼴은 variables.css.
+   ============================================================ */
+
+body.is-landing {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--simple-bg);
+  color: var(--simple-ink);
+}
+
+.split {
+  display: flex;
+  height: 100%;
+}
+
+.pane {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 제목이 위쪽을 쓰므로, 버튼은 화면 한가운데보다 조금 아래에 둡니다. */
+  padding: 12vh 1.5rem 6vh;
+  transition: flex-grow var(--split-duration) var(--ease-out), background-color var(--split-duration) var(--ease-out);
+}
+
+/* ---------- 제목 ----------
+   같은 제목을 양쪽에 하나씩 두고, 각 칸의 overflow로 반만 보이게 합니다.
+   그래서 칸이 넓어져도 글자 색이 경계에 딱 맞습니다.
+   왼쪽 h1이 진짜 제목이고, 오른쪽 복사는 장식입니다. */
+
+.lockup {
+  position: absolute;
+  top: 6.4vh;
+  margin: 0;
+  width: 100vw;
+  text-align: center;
+  pointer-events: none;
+  z-index: 3;
+  /* h1 기본 크기와 맞춰, 왼쪽 제목과 오른쪽 복사가 같은 자리에서 갈라지게 합니다. */
+  font-size: 1rem;
+  font-weight: 560;
+  line-height: 1;
+}
+
+.pane-simple .lockup {
+  left: 0;
+  color: var(--simple-ink);
+}
+
+.pane-original .lockup {
+  right: 0;
+  color: var(--fx-ink);
+  text-shadow: 0 0 28px rgba(255, 61, 138, 0.45);
+}
+
+.lockup a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.lockup-name,
+.lockup-sub {
+  display: block;
+}
+
+.lockup-name {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  font-size: var(--title-size);
+  letter-spacing: -0.048em;
+  line-height: 1;
+  /* g 내림획이 world 글자를 가리지 않도록 제목 아래로 여백을 둡니다. */
+  padding-bottom: 0.28em;
+  font-optical-sizing: auto;
+}
+
+.lockup-sub {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 520;
+  font-size: var(--title-sub-size);
+  letter-spacing: 0.32em;
+  /* letter-spacing은 오른쪽에만 붙어서, 들여쓰기로 가운데를 맞춥니다. */
+  text-indent: 0.32em;
+  line-height: 1;
+}
+
+/* ---------- 가운데 버튼 ---------- */
+
+.pane-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.scroll-cue {
+  display: none;
+}
+
+/* ---------- 버튼 ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15rem;
+  padding: 1.12rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+}
+
+.btn-simple {
+  font-family: var(--font-serif);
+  font-weight: 520;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: var(--simple-ink);
+  background: transparent;
+  border: 1px solid var(--simple-ink);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+.pane-simple:hover .btn-simple,
+.pane-simple:focus-within .btn-simple {
+  background: var(--simple-ink);
+  color: var(--simple-bg);
+}
+
+/* 글자만 커서 쪽으로 움직입니다. 테두리 빛은 버튼에 남습니다. */
+.btn-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+
+.btn-original {
+  position: relative;
+  top: 200px;
+  isolation: isolate;
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  color: #fff;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(rgba(14, 5, 18, 0.78), rgba(14, 5, 18, 0.78)) padding-box,
+    linear-gradient(120deg, var(--fx-pink-deep), var(--fx-pink), var(--fx-pink-soft), #fff, var(--fx-pink)) border-box;
+  background-size: 100% 100%, 280% 280%;
+  background-position: 0 0, 0% 50%;
+  animation: border-flow 5.5s linear infinite;
+  box-shadow:
+    0 0 22px rgba(255, 77, 148, 0.55),
+    0 0 48px rgba(255, 31, 109, 0.28);
+  transition: box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.pane-original:hover .btn-original,
+.pane-original:focus-within .btn-original {
+  box-shadow:
+    0 0 28px rgba(255, 77, 148, 0.6),
+    0 0 64px rgba(255, 31, 109, 0.32);
+  transform: scale(1.04);
+ 
+  
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.45) 50%, transparent 68%);
+  transform: translateX(-130%);
+  animation: sheen 4.4s ease-in-out infinite;
+}
+
+@keyframes border-flow {
+  to { background-position: 0 0, 100% 50%; }
+}
+
+@keyframes sheen {
+  0%, 58% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+/* ---------- 왼쪽 / 오른쪽 분위기 ---------- */
+
+.pane-simple {
+  background: var(--simple-bg);
+  color: var(--simple-ink);
+}
+
+.pane-original {
+  color: var(--fx-ink);
+}
+
+.pane-original .fx {
+  filter: saturate(1) brightness(1);
+  transition: filter 0.6s var(--ease-out);
+}
+
+/* 버튼 뒤 은은한 어두운 웅덩이. 화려한 배경 위에서도 글자가 남습니다. */
+.pane-original .pane-center::before {
+  content: "";
+  position: absolute;
+  inset: -2.2rem -2.6rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(10, 4, 14, 0.55), rgba(10, 4, 14, 0) 70%);
+}
+
+/* ---------- 호버하면 그 쪽이 넓어집니다 ----------
+   마우스를 올리거나 키보드로 버튼에 들어가면 동작합니다.
+   터치 화면과 좁은 화면에서는 반반을 유지합니다. */
+
+@media (hover: hover) and (pointer: fine) and (min-width: 860px) {
+  .split:has(.pane-simple:hover) .pane-simple,
+  .split:has(.pane-simple:focus-within) .pane-simple,
+  .split:has(.pane-original:hover) .pane-original,
+  .split:has(.pane-original:focus-within) .pane-original {
+    flex-grow: var(--split-grow);
+  }
+
+  .split:has(.pane-simple:hover) .pane-original .pane-center,
+  .split:has(.pane-simple:focus-within) .pane-original .pane-center,
+  .split:has(.pane-original:hover) .pane-simple .pane-center,
+  .split:has(.pane-original:focus-within) .pane-simple .pane-center {
+    opacity: 0.45;
+  }
+
+  .split:has(.pane-simple:hover) .pane-original .fx,
+  .split:has(.pane-simple:focus-within) .pane-original .fx {
+    filter: saturate(0.8) brightness(0.78);
+  }
+
+  .split:has(.pane-original:hover) .pane-simple,
+  .split:has(.pane-original:focus-within) .pane-simple {
+    background: var(--simple-bg-dim);
+  }
+}
+
+/* ---------- 좁은 화면: 위 simple, 아래 original ---------- */
+
+@media (max-width: 859px) {
+  body.is-landing {
+    height: auto;
+    overflow: auto;
+  }
+
+  .split {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .pane {
+    flex: none;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 8.5rem 1.25rem 4.5rem;
+  }
+
+  .lockup {
+    top: 1.6rem;
+  }
+
+  /* 칸이 화면 전체 너비라 제목이 잘리지 않습니다. 오른쪽 복사도 왼쪽 기준으로 맞춥니다. */
+  .pane-original .lockup {
+    left: 0;
+    right: auto;
+  }
+
+  .pane-simple .scroll-cue {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 1.35rem;
+    margin: 0;
+    transform: translateX(-50%);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--simple-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pane,
+  .pane-center,
+  .btn,
+  .btn-simple,
+  .btn-original {
+    transition: none;
+    animation: none;
+  }
+
+  .sheen::before {
+    animation: none;
+  }
+}
+/* 오른쪽 original 배경 중앙 웅늘보 */
+.original-mascot {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, 70%); /* 화면 크기에 맞춰 적당히 조절 */
+  z-index: 2;             /* .fx 배경 효과보단 위, 버튼(.pane-center)보단 아래 */
+  pointer-events: none;   /* 마우스 클릭 가로채지 않게 투명 처리 */
+  opacity: 0.85;          /* 배경에 자연스럽게 녹아들게 조절 (선명하게 하려면 1) */
+  transition: opacity 0.2s ease;
+}
+
+.original-mascot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* original 버튼 눌러서 손 내미는 웅늘보(.reach)가 뜨면 배경 웅늘보는 싹 숨기기 */
+body:has(.reach:not([hidden])) .original-mascot {
+  opacity: 0;
+}

@@ -1,0 +1,190 @@
+/* ============================================================
+   reach.css
+   original 버튼을 누르면 웅늘보가 손을 내밀고 original.html 로 갑니다.
+   시간, 팔 위치, 어깨 축은 여기 맨 위 변수만 고치면 됩니다.
+   팔 위치는 woong-reach-full.png 에 겹쳐 맞춘 값입니다. (430×620 기준)
+   ============================================================ */
+
+:root {
+  /* 시간. js/reach.js 가 이 값을 읽습니다. */
+  --reach-rise: 720ms;     /* 아래에서 올라오는 시간 */
+  --reach-arm: 780ms;      /* 손이 나오는 시간 */
+  --reach-hold: 420ms;     /* 손을 내민 채 머무는 시간 */
+  --reach-exit: 520ms;     /* 손 쪽으로 다가가며 넘어가는 시간 */
+  --reach-reduced: 650ms;  /* 움직임 줄이기일 때 잠깐 보여주는 시간 */
+
+  /* 팔 그림이 몸 위에 놓이는 자리. 숫자만 조금씩 옮겨 보세요. */
+  --arm-left: 3.02%;
+  --arm-top: 48.4%;
+  --arm-width: 38.14%;
+  --arm-height: 23.87%;
+  /* 어깨. 팔 그림의 오른쪽 위(소매가 몸에 붙는 곳)입니다. */
+  --arm-origin-x: 78%;
+  --arm-origin-y: 22%;
+  --arm-from-scale: 0.34;
+  --arm-from-rotate: -28deg;
+
+  --rise-from: 118%;
+  --reach-ease: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --arm-ease: cubic-bezier(0.18, 1.4, 0.36, 1);
+}
+
+.reach {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  background: rgba(28, 6, 18, 0.28);
+  cursor: pointer;
+}
+
+.reach[hidden] {
+  display: none;
+}
+
+.reach-stage {
+  position: relative;
+  width: min(52vh, 420px);
+  aspect-ratio: 430 / 620;
+  margin-bottom: 6vh;
+  transform: translateY(var(--rise-from));
+  filter: drop-shadow(0 18px 28px rgba(255, 45, 110, 0.35));
+}
+
+.reach.is-on .reach-stage {
+  animation: reach-rise var(--reach-rise) var(--reach-ease) forwards;
+}
+
+.reach-idle,
+.reach-body,
+.reach-full,
+.reach-arm {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reach-idle,
+.reach-body,
+.reach-full {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.reach-body,
+.reach-full {
+  opacity: 0;
+}
+
+.reach.is-smile .reach-idle {
+  opacity: 0;
+}
+
+.reach.is-smile .reach-body {
+  opacity: 1;
+}
+
+/* 팔은 어깨를 축으로 작았다가 손을 내밉니다. */
+.reach-arm {
+  left: var(--arm-left);
+  top: var(--arm-top);
+  width: var(--arm-width);
+  height: var(--arm-height);
+  transform-origin: var(--arm-origin-x) var(--arm-origin-y);
+  transform: scale(var(--arm-from-scale)) rotate(var(--arm-from-rotate));
+  opacity: 0;
+}
+
+.reach.is-reach .reach-arm {
+  animation: arm-out var(--reach-arm) var(--arm-ease) forwards;
+}
+
+.spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--fx-pink-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spark-a { left: 8%; top: 58%; }
+.spark-b { left: 18%; top: 46%; width: 7px; height: 7px; }
+.spark-c { left: 4%; top: 70%; width: 6px; height: 6px; }
+
+.reach.is-reach .spark {
+  animation: spark 0.7s var(--reach-ease) forwards;
+}
+
+.reach.is-reach .spark-b { animation-delay: 0.08s; }
+.reach.is-reach .spark-c { animation-delay: 0.16s; }
+
+/* 손 쪽으로 다가가며 분홍으로 덮입니다. */
+.reach.is-exit {
+  background: var(--fx-pink);
+  transition: background var(--reach-exit) ease;
+}
+
+.reach.is-exit .reach-stage {
+  animation: reach-zoom var(--reach-exit) ease-in forwards;
+  transform-origin: 16% 60%;
+}
+
+/* 움직임 줄이기: 손을 내민 완성 그림만 잠깐 보여 줍니다. */
+.reach.is-reduced .reach-idle,
+.reach.is-reduced .reach-body,
+.reach.is-reduced .reach-arm,
+.reach.is-reduced .spark {
+  display: none;
+}
+
+.reach.is-reduced .reach-full {
+  opacity: 1;
+}
+
+.reach.is-reduced .reach-stage {
+  transform: none;
+  animation: none;
+}
+
+@keyframes reach-rise {
+  from { transform: translateY(var(--rise-from)); }
+  to { transform: translateY(0); }
+}
+
+@keyframes arm-out {
+  from {
+    opacity: 0;
+    transform: scale(var(--arm-from-scale)) rotate(var(--arm-from-rotate));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes spark {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.4) translateY(-10px); }
+}
+
+@keyframes reach-zoom {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(0) scale(2.35); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reach-stage,
+  .reach-arm,
+  .spark {
+    animation: none !important;
+  }
+}

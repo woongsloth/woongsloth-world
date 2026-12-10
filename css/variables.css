@@ -1,0 +1,46 @@
+/* ============================================================
+   variables.css
+   색, 글꼴, 호버로 넓어지는 정도를 여기서 바꿉니다.
+   이 파일을 고치면 랜딩과 simple / original 페이지에 함께 적용됩니다.
+   ============================================================ */
+
+:root {
+  /* ----- 글꼴 -----
+     한글은 이 웹폰트에 없어서, 기기 안의 한글 글꼴로 이어집니다. */
+  --font-serif: "Fraunces", "Iowan Old Style", "Noto Serif KR", Palatino, Georgia, serif;
+  --font-display: "Syne", Futura, "Trebuchet MS", sans-serif;
+  --font-sans: "Outfit", "Avenir Next", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* ----- simple : 왼쪽. 글자와 격자 ----- */
+  --simple-bg: #efeae1;
+  --simple-bg-dim: #e4dfd4;
+  --simple-ink: #221e1a;
+  --simple-muted: #5e564d;
+  --simple-line: rgba(34, 30, 26, 0.16);
+
+  /* ----- original : 오른쪽. 분홍이 주색입니다. ----- */
+  --fx-bg: #be6797;
+  --fx-ink: #fff6f9;
+  --fx-pink: #f7b2cd;
+  --fx-pink-deep: #f398b8;
+  --fx-pink-soft: #ffe7f0;
+
+  /* ----- 화면이 갈라지는 움직임 -----
+     --split-grow 가 1이면 반반 그대로입니다.
+     1.94 이면 올린 쪽이 대략 66%, 반대쪽이 34%가 됩니다.
+     더 과하게 벌리려면 2.4 정도로 올리세요.
+     --split-duration 은 넓어지는 데 걸리는 시간입니다. */
+  --split-grow: 1.94;
+  --split-duration: 0.85s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* simple 2×2 격자.
+     마우스를 올린 칸의 행과 열이 이 값으로 넓어집니다.
+     1fr 이면 그대로입니다. 1.94fr 이면 그 줄과 열이 약 66%입니다.
+     숫자만 바꾸고 fr 은 남기세요. 시간은 위의 --split-duration 을 같이 씁니다. */
+  --cell-grow: 1.94fr;
+
+  /* 랜딩 제목 크기. 더 키우려면 뒤쪽 rem 값을 올리세요. */
+  --title-size: clamp(3.2rem, 10.2vw, 9.6rem);
+  --title-sub-size: clamp(1.05rem, 2vw, 1.85rem);
+}

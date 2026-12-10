@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>original — woongsloth world</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <link rel="stylesheet" href="css/original.css">
+</head>
+<body class="page-original">
+  <!-- 랜딩 오른쪽과 같은 분홍 배경. 효과는 css/fx.css 입니다. -->
+  <div class="fx fx-fixed" aria-hidden="true">
+    <div class="wash"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="ring"></div>
+    <div class="ring ring-2"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <canvas class="fx-canvas" data-particles></canvas>
+    <div class="cursor-glow"></div>
+  </div>
+
+  <header class="orig-bar">
+    <a class="brand" href="index.html">woongsloth world</a>
+    <a href="simple.html">simple</a>
+  </header>
+
+  <!--
+    왼쪽이 메뉴 창, 그 아래가 캐릭터 자리, 오른쪽이 본문입니다.
+    메뉴 항목은 simple.html 과 같습니다: about, works, news, contact.
+  -->
+  <div class="layout">
+    <div class="side">
+      <nav class="game-window menu-window" aria-label="menu">
+        <p class="window-label">menu</p>
+        <ul class="menu-list">
+          <li>
+            <button class="menu-item is-selected" type="button" data-menu="about" aria-current="true">
+              <span class="cursor" aria-hidden="true"></span>
+              about
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-menu="works" aria-current="false">
+              <span class="cursor" aria-hidden="true"></span>
+              works
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-menu="news" aria-current="false">
+              <span class="cursor" aria-hidden="true"></span>
+              news
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-menu="contact" aria-current="false">
+              <span class="cursor" aria-hidden="true"></span>
+              contact
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!--
+        기본 자세(woong-idle.png)가 천천히 위아래로 움직입니다.
+        눈 깜빡임과 눈이 커서를 따라가는 움직임은 아직 없습니다.
+        파트를 나눌 때: woong-reach-body.png(몸), woong-arm.png(손).
+      -->
+      <aside class="game-window character-window">
+        <p class="window-label">character</p>
+        <div class="character-slot" data-character>
+          <img class="character-idle" src="assets/character/woong-idle.png" alt="웅늘보">
+          <p class="character-note">character<span>이미지가 들어올 자리</span></p>
+        </div>
+      </aside>
+    </div>
+
+    <main class="game-window content-window">
+      <section class="panel" data-panel="about">
+        <h1>about</h1>
+        <p>소개가 들어올 자리입니다.</p>
+      </section>
+      <section class="panel" data-panel="works" hidden>
+        <h1>works</h1>
+        <p>작품이 들어올 자리입니다. 이미지는 images/ 폴더에 넣고 이 문단 아래에 넣으면 됩니다.</p>
+      </section>
+      <section class="panel" data-panel="news" hidden>
+        <h1>news</h1>
+        <p>새 소식이 들어올 자리입니다.</p>
+      </section>
+      <section class="panel" data-panel="contact" hidden>
+        <h1>contact</h1>
+        <p>연락처가 들어올 자리입니다.</p>
+        <!-- href 와 보이는 주소를 본인 메일로 바꾸세요. -->
+        <p><a href="mailto:hello@email.com">hello@email.com</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/effects.js" defer></script>
+  <script src="js/original.js" defer></script>
+</body>
+</html>

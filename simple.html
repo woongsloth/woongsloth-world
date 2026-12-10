@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>simple — woongsloth world</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/simple.css">
+</head>
+<body class="page-simple">
+  <!--
+    simple 은 같은 포트폴리오의 담백한 판입니다.
+    메뉴는 about, works, news, contact. original.html 과 항목이 같습니다.
+    칸을 누르면 아래 섹션으로 이동합니다. 문장은 각 섹션에서 고치세요.
+    마우스를 올리면 그 칸의 행과 열이 넓어집니다. 비율은 css/variables.css 의 --cell-grow.
+  -->
+  <header class="swiss-bar">
+    <a class="brand" href="index.html">woongsloth world</a>
+    <a href="original.html">original</a>
+  </header>
+
+  <nav class="swiss-grid" id="menu" aria-label="menu">
+    <a class="cell-about" href="#about">
+      <span class="cell-no" aria-hidden="true">01</span>
+      <span class="cell-name">about<span class="cell-line">짧은 소개가 들어옵니다</span></span>
+    </a>
+    <a class="cell-works" href="#works">
+      <span class="cell-no" aria-hidden="true">02</span>
+      <span class="cell-name">works<span class="cell-line">작품이 들어옵니다</span></span>
+    </a>
+    <a class="cell-news" href="#news">
+      <span class="cell-no" aria-hidden="true">03</span>
+      <span class="cell-name">news<span class="cell-line">새 소식이 들어옵니다</span></span>
+    </a>
+    <a class="cell-contact" href="#contact">
+      <span class="cell-no" aria-hidden="true">04</span>
+      <span class="cell-name">contact<span class="cell-line">연락처가 들어옵니다</span></span>
+    </a>
+  </nav>
+
+  <main>
+    <section class="swiss-section" id="about">
+      <h1>about</h1>
+      <p>소개가 들어올 자리입니다.</p>
+      <a class="back" href="#menu">menu</a>
+    </section>
+
+    <section class="swiss-section" id="works">
+      <h1>works</h1>
+      <p>작품이 들어올 자리입니다. 이미지는 images/ 폴더에 넣고 이 문단 아래에 넣으면 됩니다.</p>
+      <a class="back" href="#menu">menu</a>
+    </section>
+
+    <section class="swiss-section" id="news">
+      <h1>news</h1>
+      <p>새 소식이 들어올 자리입니다.</p>
+      <a class="back" href="#menu">menu</a>
+    </section>
+
+    <section class="swiss-section" id="contact">
+      <h1>contact</h1>
+      <p>연락처가 들어올 자리입니다.</p>
+      <!-- href 와 보이는 주소를 본인 메일로 바꾸세요. -->
+      <p><a href="mailto:hello@email.com">hello@email.com</a></p>
+      <a class="back" href="#menu">menu</a>
+    </section>
+  </main>
+</body>
+</html>

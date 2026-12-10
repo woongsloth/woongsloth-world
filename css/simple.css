@@ -1,0 +1,190 @@
+/* ============================================================
+   simple.css
+   같은 네 메뉴를 2×2 격자로 보여주는 쪽입니다.
+   글자, 선, 색의 대비만 씁니다.
+   칸을 넓히는 비율은 variables.css 의 --cell-grow 입니다.
+   ============================================================ */
+
+.page-simple {
+  background: var(--simple-bg);
+  color: var(--simple-ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.swiss-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--simple-ink);
+}
+
+.swiss-bar a {
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.brand {
+  font-weight: 500;
+}
+
+/* 화면을 십자로 나눈 메뉴. 칸 순서는 about, works / news, contact. */
+.swiss-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: calc(100vh - 3.25rem);
+  height: calc(100dvh - 3.25rem);
+  /* 랜딩 화면과 같은 속도로 행·열이 넓어졌다가, 마우스가 격자를 벗어나면 반반으로 돌아옵니다. */
+  transition:
+    grid-template-columns var(--split-duration) var(--ease-out),
+    grid-template-rows var(--split-duration) var(--ease-out);
+}
+
+/* 터치 화면은 반반을 유지합니다. 칸은 그대로 링크입니다. */
+@media (hover: hover) and (pointer: fine) {
+  .swiss-grid:has(.cell-about:hover),
+  .swiss-grid:has(.cell-about:focus-visible) {
+    grid-template-columns: var(--cell-grow) 1fr;
+    grid-template-rows: var(--cell-grow) 1fr;
+  }
+
+  .swiss-grid:has(.cell-works:hover),
+  .swiss-grid:has(.cell-works:focus-visible) {
+    grid-template-columns: 1fr var(--cell-grow);
+    grid-template-rows: var(--cell-grow) 1fr;
+  }
+
+  .swiss-grid:has(.cell-news:hover),
+  .swiss-grid:has(.cell-news:focus-visible) {
+    grid-template-columns: var(--cell-grow) 1fr;
+    grid-template-rows: 1fr var(--cell-grow);
+  }
+
+  .swiss-grid:has(.cell-contact:hover),
+  .swiss-grid:has(.cell-contact:focus-visible) {
+    grid-template-columns: 1fr var(--cell-grow);
+    grid-template-rows: 1fr var(--cell-grow);
+  }
+}
+
+.swiss-grid a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 1.15rem 1.3rem 1.4rem;
+  text-decoration: none;
+  color: var(--simple-ink);
+  background: transparent;
+}
+
+.swiss-grid a:nth-child(odd) {
+  border-right: 1px solid var(--simple-ink);
+}
+
+.swiss-grid a:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--simple-ink);
+}
+
+.swiss-grid a:hover,
+.swiss-grid a:focus-visible {
+  background: var(--simple-ink);
+  color: var(--simple-bg);
+  outline: none;
+}
+
+.cell-no {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.cell-name {
+  display: block;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6.4vw, 6.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* 넓어진 칸에서만 보이는 한 줄. 문구는 simple.html 에서 고칩니다. */
+.cell-line {
+  display: block;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  transition:
+    opacity var(--split-duration) var(--ease-out),
+    max-height var(--split-duration) var(--ease-out),
+    margin-top var(--split-duration) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .swiss-grid a:hover .cell-line,
+  .swiss-grid a:focus-visible .cell-line {
+    max-height: 2.5rem;
+    margin-top: 0.7rem;
+    opacity: 1;
+  }
+}
+
+/* 격자에서 이어지는 자리. 문구를 이 섹션 안에 채우면 됩니다. */
+.swiss-section {
+  min-height: 70vh;
+  padding: 4.5rem 1.4rem 3.5rem;
+  border-top: 1px solid var(--simple-ink);
+}
+
+.swiss-section h1 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.swiss-section p {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.swiss-section a {
+  color: inherit;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 640px) {
+  .swiss-grid {
+    height: auto;
+  }
+
+  .swiss-grid a {
+    min-height: 38vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swiss-grid,
+  .cell-line {
+    transition: none;
+  }
+}

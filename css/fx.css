@@ -1,0 +1,183 @@
+/* ============================================================
+   fx.css
+   original 쪽의 움직이는 배경입니다.
+   랜딩 오른쪽 절반과 original.html 이 같이 씁니다.
+   색은 variables.css 의 --fx-* 를 따릅니다.
+   입자 수와 커서 반응은 js/effects.js 맨 위 상수에서 바꿉니다.
+   ============================================================ */
+
+.fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--fx-bg);
+}
+
+/* original.html 처럼 스크롤되는 페이지에서는 배경을 화면에 고정합니다. */
+.fx-fixed {
+  position: fixed;
+  z-index: 0;
+}
+
+.wash,
+.blob,
+.ring,
+.vignette,
+.grain,
+.fx-canvas,
+.cursor-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* 천천히 흐르는 바탕 그라데이션 */
+.wash {
+  inset: -15%;
+  background: linear-gradient(
+    120deg,
+    var(--fx-pink-deep),
+    var(--fx-pink) 36%,
+    var(--fx-pink-soft) 62%,
+    var(--fx-pink) 82%,
+    var(--fx-pink-deep)
+  );
+  background-size: 240% 240%;
+  filter: blur(36px) saturate(1.15);
+  opacity: 0.88;
+  animation: wash-move 14s var(--ease-out) infinite alternate;
+}
+
+.blob {
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.blob-a {
+  width: 58%;
+  height: 58%;
+  top: -12%;
+  right: -8%;
+  background: var(--fx-pink);
+  animation: drift-a 15s ease-in-out infinite alternate;
+}
+
+.blob-b {
+  width: 46%;
+  height: 46%;
+  bottom: -14%;
+  left: -10%;
+  background: var(--fx-pink-deep);
+  animation: drift-b 18s ease-in-out infinite alternate;
+}
+
+.blob-c {
+  width: 28%;
+  height: 28%;
+  top: 42%;
+  left: 38%;
+  background: var(--fx-pink-soft);
+  opacity: 0.7;
+  animation: drift-c 11s ease-in-out infinite alternate;
+}
+
+/* 버튼 뒤를 도는 가는 원. */
+.ring {
+  width: 68%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgb(252, 136, 136);
+  border-left-color: var(--fx-pink);
+  border-bottom-color: transparent;
+  animation: spin 22s linear infinite;
+}
+
+.ring-2 {
+  width: 92%;
+  border-color: rgb(255, 145, 187);
+  border-right-color: transparent;
+  border-left-color: rgb(255, 128, 128);
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+
+/* 가운데와 위를 조금 눌러서 제목과 버튼 글자가 읽히게 합니다. */
+.vignette {
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(196, 77, 142) 0%, rgb(233, 96, 171) 32%, rgb(219, 98, 165) 100%),
+    radial-gradient(ellipse at 50% 54%, rgb(253, 110, 189), rgb(250, 108, 186) 72%);
+}
+
+.grain {
+  inset: 0;
+  background-image: url("grain.svg");
+  background-size: 180px 180px;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+}
+
+.fx-canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.cursor-glow {
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  z-index: 2;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    circle,
+    rgb(197, 98, 98) 0%,
+    rgb(255, 144, 188) 34%,
+    rgb(255, 147, 189) 54%,
+    transparent 70%
+  );
+}
+
+@keyframes wash-move {
+  from { background-position: 0% 40%; }
+  to { background-position: 100% 60%; }
+}
+
+@keyframes drift-a {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-16%, 18%) scale(1.18); }
+}
+
+@keyframes drift-b {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(18%, -12%) scale(1.12); }
+}
+
+@keyframes drift-c {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-20%, -24%) scale(1.35); }
+}
+
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wash,
+  .blob,
+  .ring {
+    animation: none;
+  }
+}
