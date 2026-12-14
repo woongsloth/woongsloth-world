@@ -68,5 +68,31 @@
       <a class="back" href="#menu">menu</a>
     </section>
   </main>
+<!-- 1. 방문자 수 기록용 (보이지 않는 CCTV) -->
+  <script data-goatcounter="https://woongsloth.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+
+  <!-- 2. 고트카운터에서 총 방문자 수를 가져와 로고 옆에 띄우는 코드 -->
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(async function () {
+        const el = document.getElementById('visit-counter');
+        if (!el) return;
+
+        try {
+          const res = await fetch('https://woongsloth.goatcounter.com/counter/TOTAL.json');
+          if (!res.ok) {
+            el.textContent = '001';
+            return;
+          }
+          const data = await res.json();
+          const num = String(data.count).replace(/\D/g, '') || '1';
+          el.textContent = num.padStart(3, '0');
+        } catch (e) {
+          el.textContent = '001';
+        }
+      }, 600);
+    });
+  </script>
 </body>
 </html>
